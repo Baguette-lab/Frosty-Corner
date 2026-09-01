@@ -1,0 +1,422 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#9cbef5" />
+  <meta name="description" content="A soft safe place made for Frostbite." />
+  <title>Frostbite's Safe Place</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div class="ambient ambient-one"></div>
+  <div class="ambient ambient-two"></div>
+  <div class="ambient ambient-three"></div>
+
+  <header class="site-header">
+    <button class="brand" type="button" data-tab="home" aria-label="Go home">
+      <span class="brand-mark">❄</span>
+      <span>
+        <strong>Frostbite</strong>
+        <small>your soft little corner</small>
+      </span>
+    </button>
+
+    <nav class="nav-tabs" aria-label="Main navigation">
+      <button class="nav-tab" type="button" data-tab="home">Home</button>
+      <button class="nav-tab" type="button" data-tab="notes">Open When</button>
+      <button class="nav-tab" type="button" data-tab="universe">Your Universe</button>
+      <button class="nav-tab active" type="button" data-tab="campfire">Campfire</button>
+      <button class="nav-tab" type="button" data-tab="music">Playlist</button>
+      <button class="nav-tab" type="button" data-tab="letter">For You</button>
+    </nav>
+
+    <button id="mobileNavBtn" class="mobile-nav-btn" type="button" aria-label="Open navigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main id="app" class="app-shell">
+    <section class="tab-page" id="page-home" data-page="home">
+      <div class="hero-grid">
+        <article class="hero-card glass-card">
+          <p class="eyebrow">A corner of the internet made only for you</p>
+          <h1>Hi, Frostbite.<br><span>You can stay here awhile.</span></h1>
+          <p class="hero-copy">
+            Good day, bad day, messy day, or the kind of day you do not feel like explaining — this place does not need anything from you.
+            You can read something soft, play a song, warm up by the fire, shake the snow globe, or just exist here quietly for a bit.
+          </p>
+
+          <div class="hero-actions">
+            <button class="primary-btn" type="button" data-comfort="comfort">I need comfort</button>
+            <button class="soft-btn" type="button" data-tab="music">Play my soundtrack ♫</button>
+          </div>
+
+          <div class="tiny-status-row" aria-label="Safe place reminders">
+            <span>no pressure</span>
+            <span>soft landing</span>
+            <span>nothing to prove</span>
+          </div>
+        </article>
+
+        <aside class="window-card glass-card" aria-label="Animated snowy window">
+          <div class="window-frame">
+            <div class="moon"></div>
+            <div class="hill hill-back"></div>
+            <div class="hill hill-front"></div>
+            <div id="windowSnow" class="window-snow" aria-hidden="true"></div>
+            <div class="window-message">
+              <span>current forecast</span>
+              <strong>bluish and safe</strong>
+              <small>100% chance of being cared about</small>
+            </div>
+          </div>
+        </aside>
+      </div>
+
+      <section class="section-block">
+        <div class="section-heading">
+          <p class="eyebrow">No need to find the right words</p>
+          <h2>What do you need right now?</h2>
+          <p>Pick the closest one. There is no wrong answer here.</p>
+        </div>
+
+        <div class="need-grid">
+          <button class="need-card" type="button" data-comfort="comfort">
+            <span class="need-icon">☁</span>
+            <strong>Comfort me</strong>
+            <small>Something gentle, please.</small>
+          </button>
+          <button class="need-card" type="button" data-comfort="quiet">
+            <span class="need-icon">☾</span>
+            <strong>Quiet company</strong>
+            <small>No fixing. Just stay.</small>
+          </button>
+          <button class="need-card" type="button" data-comfort="laugh">
+            <span class="need-icon">✦</span>
+            <strong>Distract me</strong>
+            <small>Give my brain a tiny detour.</small>
+          </button>
+          <button class="need-card" type="button" data-comfort="reminder">
+            <span class="need-icon">♡</span>
+            <strong>Remind me</strong>
+            <small>I forgot the nice things again.</small>
+          </button>
+        </div>
+      </section>
+
+      <section class="section-block two-column-block">
+        <article class="quote-card glass-card">
+          <p class="eyebrow">Today's permanent reminder</p>
+          <blockquote id="dailyReminder">You do not have to earn softness before you are allowed to receive it.</blockquote>
+          <button id="newReminderBtn" class="text-btn" type="button">give me another one →</button>
+        </article>
+
+        <article class="home-note-card glass-card">
+          <span class="paperclip">✦</span>
+          <p class="handwritten">For the loud days:</p>
+          <p>
+            Make the world smaller for a bit. Open one note. Let one song play. Sit by the fake fire. Ask for a pat.
+            This website is not a task. It is a place to land.
+          </p>
+          <div class="small-actions">
+            <button class="soft-btn compact" type="button" data-tab="campfire">go warm up</button>
+            <button class="soft-btn compact" type="button" data-tab="notes">shake the snow globe</button>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section class="tab-page" id="page-notes" data-page="notes">
+      <div class="page-intro glass-card">
+        <p class="eyebrow">Pocket-sized words for inconvenient feelings</p>
+        <h1>Open When</h1>
+        <p>Open an envelope, or shake the snow globe and let the snow pick the note for you.</p>
+      </div>
+
+      <section class="openwhen-layout">
+        <div class="letters-panel glass-card">
+          <div class="letters-head">
+            <div>
+              <p class="eyebrow">Choose by feeling</p>
+              <h2>Open a note</h2>
+            </div>
+            <button id="randomNoteBtn" class="soft-btn compact" type="button">random note</button>
+          </div>
+          <div id="lettersGrid" class="letters-grid"></div>
+        </div>
+
+        <div class="snowglobe-panel glass-card">
+          <p class="eyebrow">Globe of soft words</p>
+          <h2>Shake for a message</h2>
+          <div id="messageGlobe" class="message-globe">
+            <div class="globe-shell">
+              <div class="globe-aura"></div>
+              <div class="globe-reflection globe-reflection-one"></div>
+              <div class="globe-reflection globe-reflection-two"></div>
+              <div class="globe-inner-ring"></div>
+              <div id="globeSnowFieldBack" class="globe-snow-field back"></div>
+              <div class="globe-scene">
+                <div class="globe-tree tree-left"><span></span><span></span><span></span><i></i></div>
+                <div class="globe-cabin">
+                  <div class="cabin-roof"></div>
+                  <div class="cabin-body"></div>
+                  <div class="cabin-door"></div>
+                  <div class="cabin-window cabin-window-left"></div>
+                  <div class="cabin-window cabin-window-right"></div>
+                </div>
+                <div class="globe-tree tree-right"><span></span><span></span><span></span><i></i></div>
+              </div>
+              <div class="globe-hill globe-hill-back"></div>
+              <div id="globeMessageLayer" class="globe-message-layer"></div>
+              <div id="globeSnowField" class="globe-snow-field front"></div>
+              <div class="globe-hill globe-hill-front"></div>
+            </div>
+            <div class="globe-base">
+              <div class="globe-base-top"></div>
+              <div class="globe-base-band"></div>
+              <div class="globe-base-shadow"></div>
+            </div>
+          </div>
+          <div class="globe-controls">
+            <button id="shakeMessageGlobeBtn" class="primary-btn" type="button">Shake the globe</button>
+            <button id="readCurrentGlobeNoteBtn" class="soft-btn" type="button">Read the note</button>
+          </div>
+          <article id="openWhenPreview" class="openwhen-preview">
+            <p class="preview-kicker">snow picked this note</p>
+            <h3 id="openWhenPreviewTitle">Open when today was too much</h3>
+            <p id="openWhenPreviewText">The snow will drop a soft note here.</p>
+          </article>
+        </div>
+      </section>
+    </section>
+
+    <section class="tab-page" id="page-universe" data-page="universe">
+      <div class="page-intro glass-card">
+        <p class="eyebrow">A tiny museum of you</p>
+        <h1>Your Little Universe</h1>
+        <p>Things that somehow started feeling like Frostbite without asking permission.</p>
+      </div>
+
+      <div id="memoryGrid" class="memory-grid"></div>
+
+      <article class="constellation-card glass-card">
+        <div>
+          <p class="eyebrow">Scientific finding</p>
+          <h2>You are very easy to remember.</h2>
+          <p>
+            Apparently all it takes is a sunflower, matcha, fries, a nice sunset, a certain song, or one oddly specific joke for my brain to go, “oh, her.”
+          </p>
+        </div>
+        <div id="constellation" class="constellation" aria-hidden="true"></div>
+      </article>
+    </section>
+
+    <section class="tab-page active" id="page-campfire" data-page="campfire">
+      <div class="page-intro glass-card camp2d-intro">
+        <p class="eyebrow">A little game for difficult days</p>
+        <h1>Campfire</h1>
+        <p>Start the fire, roast a marshmallow, make hot choco, and build a s'more when you're ready. Nothing to win. Just somewhere warm to stay.</p>
+      </div>
+
+      <section class="campfire-layout camp2d-layout">
+        <article class="camp2d-card glass-card">
+          <div class="camp2d-stage" id="camp2dStage">
+            <canvas id="camp2dCanvas" class="camp2d-canvas" width="960" height="560" tabindex="0" aria-label="Animated campfire game. Drag the marshmallow toward the fire to roast it, or use the closer and farther buttons."></canvas>
+
+            <div id="campGameMenu" class="camp2d-menu" aria-label="Campfire game menu">
+              <div class="camp2d-title-wrap">
+                <p class="camp2d-kicker">Frostbite's little campsite</p>
+                <h2>CAMPFIRE</h2>
+                <p class="camp2d-menu-copy">No score. No timer. Just keep the fire warm.</p>
+              </div>
+              <div class="camp2d-menu-actions">
+                <button id="campBeginBtn" class="camp2d-menu-btn primary" type="button">Begin</button>
+                <button id="campHowBtn" class="camp2d-menu-btn" type="button">How to play</button>
+              </div>
+            </div>
+
+            <div id="campHowPanel" class="camp2d-how hidden" role="dialog" aria-modal="false" aria-labelledby="campHowTitle">
+              <p class="eyebrow">How to play</p>
+              <h3 id="campHowTitle">Keep it cozy.</h3>
+              <p><strong>Roast:</strong> drag the marshmallow closer to the flame. Pull it back when it turns golden.</p>
+              <p><strong>Fire:</strong> add a log or stoke it when the flame gets low.</p>
+              <p><strong>S'mores:</strong> save a roasted marshmallow, open the s'more station, then drag the layers onto the plate in order.</p>
+              <button id="campHowCloseBtn" class="soft-btn compact" type="button">got it</button>
+            </div>
+
+            <div id="campGameHud" class="camp2d-hud hidden">
+              <div class="camp2d-stat"><span>fire</span><strong id="campFireStat">cozy</strong></div>
+              <div class="camp2d-stat"><span>marshmallow</span><strong id="campRoastStat">raw</strong></div>
+              <div class="camp2d-stat"><span>cocoa</span><strong id="campCocoaStat">warm · full</strong></div>
+              <div class="camp2d-stat"><span>saved</span><strong id="campInventoryStat">0 marshmallows</strong></div>
+            </div>
+
+            <div id="campSceneBadge" class="camp2d-scene-badge hidden">Roasting by the fire</div>
+          </div>
+
+          <div id="campGameControls" class="camp2d-controls hidden" aria-label="Campfire controls">
+            <button id="campAddLogBtn" class="camp2d-action" type="button">🪵 Add a log</button>
+            <button id="campStokeBtn" class="camp2d-action" type="button">🔥 Stoke fire</button>
+            <button id="campFreshMarshBtn" class="camp2d-action" type="button">☁ Fresh marshmallow</button>
+            <button id="campTakeMarshBtn" class="camp2d-action" type="button">🍡 Save roasted marshmallow</button>
+            <button id="campDrinkCocoaBtn" class="camp2d-action" type="button">☕ Drink hot choco</button>
+            <button id="campRefillCocoaBtn" class="camp2d-action" type="button">↻ Refill cocoa</button>
+            <button id="campReheatCocoaBtn" class="camp2d-action" type="button">♨ Reheat cocoa</button>
+            <button id="campSmoreStationBtn" class="camp2d-action accent" type="button">🍫 S'more station</button>
+            <button id="campBackToFireBtn" class="camp2d-action accent hidden" type="button">← Back to fire</button>
+            <button id="campPlaceNextBtn" class="camp2d-action hidden" type="button">Place next layer</button>
+            <button id="campNudgeFartherBtn" class="camp2d-action subtle" type="button">← farther</button>
+            <button id="campNudgeCloserBtn" class="camp2d-action subtle" type="button">closer →</button>
+            <button id="campMenuBtn" class="camp2d-action subtle" type="button">Menu</button>
+          </div>
+
+          <div class="camp2d-status-wrap">
+            <p id="camp2dStatus" class="camp2d-status" aria-live="polite">Press Begin whenever you want to sit by the fire.</p>
+          </div>
+        </article>
+
+        <div class="campfire-side fireside-companion camp2d-companion">
+          <article class="company-card glass-card">
+            <p class="eyebrow">Fireside company</p>
+            <h2>Stay by the fire awhile.</h2>
+            <p id="companyMessage">No need to say anything. The fire can do the talking for a bit.</p>
+            <div class="company-dots"><span></span><span></span><span></span></div>
+            <button id="companyBtn" class="text-btn" type="button">stay a little longer →</button>
+          </article>
+        </div>
+      </section>
+    </section>
+
+
+    <section class="tab-page" id="page-music" data-page="music">
+      <div class="page-intro glass-card music-intro">
+        <div>
+          <p class="eyebrow">Frostbite FM</p>
+          <h1>Your Soundtrack</h1>
+          <p>The music keeps playing while you move around the site. Come back here whenever you want to choose, pause, skip, or shuffle.</p>
+        </div>
+        <div id="shuffleBadge" class="shuffle-badge">shuffle off</div>
+      </div>
+
+      <section class="music-layout">
+        <article class="player-card glass-card">
+          <div class="cover-shell">
+            <img id="mainCover" src="" alt="Current song cover" />
+            <div id="mainCoverFallback" class="cover-fallback">♫</div>
+          </div>
+
+          <div class="track-meta">
+            <p class="eyebrow">Now playing</p>
+            <h2 id="currentTitle">Song title</h2>
+            <p id="currentArtist">Artist</p>
+          </div>
+
+          <div class="progress-wrap">
+            <span id="currentTime">0:00</span>
+            <input id="seekBar" class="range" type="range" min="0" max="100" value="0" aria-label="Seek through current song" />
+            <span id="duration">0:00</span>
+          </div>
+
+          <div class="player-controls">
+            <button id="shuffleBtn" class="icon-btn" type="button" aria-label="Toggle shuffle">⤨</button>
+            <button id="prevBtn" class="icon-btn" type="button" aria-label="Previous song">◀◀</button>
+            <button id="playBtn" class="play-btn" type="button" aria-label="Play or pause">▶</button>
+            <button id="nextBtn" class="icon-btn" type="button" aria-label="Next song">▶▶</button>
+            <button id="repeatBtn" class="icon-btn" type="button" aria-label="Toggle repeat">↻</button>
+          </div>
+
+          <div class="volume-row">
+            <span>quiet</span>
+            <input id="volumeBar" class="range" type="range" min="0" max="1" step="0.01" value="0.45" aria-label="Music volume" />
+            <span>loud</span>
+          </div>
+        </article>
+
+        <article class="playlist-card glass-card">
+          <div class="playlist-header">
+            <div>
+              <p class="eyebrow">Made for Frostbite</p>
+              <h2>Safe Place Playlist</h2>
+            </div>
+            <span id="playlistCount" class="song-count"></span>
+          </div>
+
+          <div id="playlist" class="playlist"></div>
+
+          <div class="playlist-tip">
+            <strong>To add your own songs:</strong>
+            <span>edit the <code>PLAYLIST</code> section at the top of <code>script.js</code>, then put the MP3 and cover image inside the folders shown in the README.</span>
+          </div>
+        </article>
+      </section>
+    </section>
+
+    <section class="tab-page" id="page-letter" data-page="letter">
+      <div class="letter-stage">
+        <article class="final-letter glass-card">
+          <p class="eyebrow">For Frostbite, on ordinary days too</p>
+          <h1>A permanent little note</h1>
+
+          <div class="letter-body">
+            <p>Hi, Icey.</p>
+            <p>
+              This isn't here because it's a special date. That's kind of the point. I wanted there to be something for the completely ordinary days too — especially the difficult ones that do not come with a warning or a neat explanation.
+            </p>
+            <p>
+              You do not have to show up here cheerful. You do not have to have a good story, a reason, or even the energy to talk. You can just open this, play something you like, read one sentence, and disappear again if that's all you have in you.
+            </p>
+            <p>
+              There are a lot of little things that remind me of you now, which is mildly inconvenient but also kind of nice. You have a way of becoming part of ordinary things without trying. A song. A snack. A random picture. A dumb joke. Suddenly: Frostbite.
+            </p>
+            <p>
+              So this is your tiny corner. No performance review. No missions. No “be productive.” Just a place that will keep saying the same thing even on the days you forget it: you are cared about, you are allowed to rest, and you do not have to make yourself easier to love.
+            </p>
+            <p class="letter-signoff">— Bread ♡</p>
+          </div>
+
+          <button id="keepLetterBtn" class="primary-btn" type="button">okay, keep this here</button>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <button id="comfortFloat" class="comfort-float" type="button" aria-label="Open a comfort message">
+    <span>♡</span>
+    <span>need a soft word?</span>
+  </button>
+
+  <button id="miniPlayer" class="mini-player hidden" type="button" aria-label="Open playlist">
+    <div class="mini-cover-wrap">
+      <img id="miniCover" src="" alt="" />
+      <span id="miniCoverFallback">♫</span>
+    </div>
+    <div class="mini-meta">
+      <strong id="miniTitle">Nothing playing</strong>
+      <span id="miniArtist">Open playlist</span>
+    </div>
+    <span id="miniState" class="mini-state">▶</span>
+  </button>
+
+  <div id="autoplayPrompt" class="autoplay-prompt hidden" role="status">
+    <span>♫</span>
+    <div>
+      <strong>Your soundtrack is ready</strong>
+      <small>Tap anywhere once if your browser blocked autoplay.</small>
+    </div>
+  </div>
+
+  <div id="toastContainer" class="toast-container" aria-live="polite"></div>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="presentation">
+    <div class="modal glass-card" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalCloseX" class="modal-x" type="button" aria-label="Close">×</button>
+      <p id="modalKicker" class="eyebrow">For you</p>
+      <h2 id="modalTitle">A little note</h2>
+      <p id="modalMessage" class="modal-message"></p>
+      <button id="modalCloseBtn" class="soft-btn" type="button">keep this with me</button>
+    </div>
+  </div>
+
+  <audio id="audioPlayer" preload="metadata"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
